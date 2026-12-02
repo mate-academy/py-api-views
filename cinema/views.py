@@ -39,11 +39,19 @@ class GenreDetail(APIView):
         return get_object_or_404(Genre, pk=pk)
 
     def get(self, request, pk):
-        serializer = GenreSerializer(self.get_object(pk=pk))
+        serializer = GenreSerializer(self.get_object(pk=pk), data=request.data)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     def put(self, request, pk):
-        serializer = GenreSerializer(self.get_object(pk=pk))
+        serializer = GenreSerializer(self.get_object(pk=pk), data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def patch(self, request, pk):
+        serializer = GenreSerializer(
+            self.get_object(pk=pk),
+            data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -82,6 +90,9 @@ class ActorDetail(
 
     def put(self, request, *args, **kwargs):
         return self.update(request, *args, **kwargs)
+
+    def patch(self, request, *args, **kwargs):
+        return self.partial_update(request, *args, **kwargs)
 
     def delete(self, request, *args, **kwargs):
         return self.destroy(request, *args, **kwargs)
