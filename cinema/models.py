@@ -18,10 +18,10 @@ class CinemaHall(models.Model):
 
 class Movie(models.Model):
     title = models.CharField(max_length=255)
-    actors = models.ManyToManyField(Actor)
+    actors = models.ManyToManyField(Actor, related_name="movies")
     description = models.TextField()
     duration = models.IntegerField()
-    genres = models.ManyToManyField(Genre)
+    genres = models.ManyToManyField(Genre, related_name="movies")
 
     def __str__(self):
         return self.title
