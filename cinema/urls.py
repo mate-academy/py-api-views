@@ -1,12 +1,12 @@
 from django.urls import path, include
 from rest_framework import routers
 from cinema.views import (
-ActorDetail,
-ActorList,
-CinemaHallViewSet,
-GenreDetail,
-GenreList,
-MovieViewSet,
+    ActorDetail,
+    ActorList,
+    CinemaHallViewSet,
+    GenreDetail,
+    GenreList,
+    MovieViewSet,
 )
 
 router = routers.DefaultRouter()
