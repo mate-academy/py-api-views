@@ -13,8 +13,8 @@ pep8-naming==0.13.2
 pycodestyle==2.9.1
 pyflakes==2.5.0
 python-dotenv==1.2.4
-pytz==2026.6
+pytz==2025.2
 sqlparse==0.6.1
 types-PyYAML
 typing_extensions==4.16.0
-tzdata==2026.6
+tzdata==2025.2
