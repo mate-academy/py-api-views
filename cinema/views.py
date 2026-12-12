@@ -33,11 +33,9 @@ class GenreList(APIView):
 
 
 class GenreDetail(APIView):
-    def get_object(self, request: Request, pk: int) -> Response:
-        try:
-            return Genre.objects.get(pk=pk)
-        except Genre.DoesNotExist:
-            return Response(status=status.HTTP_404_NOT_FOUND)
+    @staticmethod
+    def get_object(pk: int) -> Genre:
+        return get_object_or_404(Genre, id=pk)
 
     def get(self, request: Request, pk: int) -> Response:
         serializer = GenreSerializer(self.get_object(pk))
