@@ -1,5 +1,5 @@
 django==4.1
-flake8==7.5.0
+flake8==7.4.1
 flake8-quotes==3.4.0
 flake8-variables-names==0.0.6
 pep8-naming==0.15.1
