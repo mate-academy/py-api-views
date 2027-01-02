@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from rest_framework.validators import UniqueValidator
 
 from cinema.models import Actor, Genre, Movie, CinemaHall
 
@@ -20,7 +21,10 @@ class ActorSerializer(serializers.Serializer):
 
 class GenreSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
-    name = serializers.CharField(max_length=255, unique=True)
+    name = serializers.CharField(
+        max_length=255,
+        validators=[UniqueValidator(queryset=Genre.objects.all())],
+    )
 
     def create(self, validated_data):
         return Genre.objects.create(**validated_data)
@@ -38,11 +42,11 @@ class MovieSerializer(serializers.Serializer):
     duration = serializers.IntegerField()
     actors = serializers.PrimaryKeyRelatedField(
         many=True,
-        queryset=ActorSerializer.objects.all(),
+        queryset=Actor.objects.all(),
     )
     genres = serializers.PrimaryKeyRelatedField(
         many=True,
-        queryset=GenreSerializer.objects.all(),
+        queryset=Genre.objects.all(),
     )
 
     def create(self, validated_data):
@@ -57,8 +61,8 @@ class MovieSerializer(serializers.Serializer):
         instance.title = validated_data.get("title", instance.title)
         instance.description = validated_data.get("description", instance.description)
         instance.duration = validated_data.get("duration", instance.duration)
-        actors = validated_data.pop("actors")
-        genres = validated_data.pop("genres")
+        actors = validated_data.pop("actors", None)
+        genres = validated_data.pop("genres", None)
 
         instance.save()
 
