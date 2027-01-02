@@ -7,11 +7,11 @@ from cinema.views import (
     GenreList,
     GenreDetail,
     CinemaHallViewSet,
-    MovieList,
+    MovieViewSet,
 )
 
 router = routers.DefaultRouter()
-router.register("movies", MovieList)
+router.register("movies", MovieViewSet)
 
 cinemahall_list = CinemaHallViewSet.as_view(actions={"get": "list", "post": "create"})
 
@@ -30,12 +30,12 @@ urlpatterns = [
     path("genres/", GenreList.as_view(), name="genre-list"),
     path("genres/<int:pk>/", GenreDetail.as_view(), name="genre-detail"),
     path(
-        "cinema-halls/",
+        "cinema_halls/",
         cinemahall_list,
         name="cinema-hall-list",
     ),
     path(
-        "cinema-halls/<int:pk>/",
+        "cinema_halls/<int:pk>/",
         cinemahall_detail,
         name="cinema-hall-detail",
     ),
